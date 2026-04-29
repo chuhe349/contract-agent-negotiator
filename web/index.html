@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>多 Agent 智能合同审查与谈判 Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Multi-Agent Contract Review</p>
+          <h1>智能合同审查与谈判 Agent</h1>
+          <p class="subtitle">条款抽取、风险审查、合规检查、谈判策略、报告生成，多 Agent 串联完成端到端合同审查。</p>
+        </div>
+        <div class="badge">Demo / Prototype</div>
+      </section>
+
+      <section class="panel grid">
+        <div class="form-card">
+          <label for="partyRole">我方角色</label>
+          <input id="partyRole" value="乙方" />
+
+          <label for="contractType">合同类型</label>
+          <input id="contractType" value="服务合同" />
+
+          <label for="jurisdiction">适用法域</label>
+          <input id="jurisdiction" value="中国大陆" />
+
+          <label class="checkbox">
+            <input id="useLLM" type="checkbox" />
+            使用 LLM（需要后端配置 OPENAI_API_KEY）
+          </label>
+
+          <label for="contractText">合同文本</label>
+          <textarea id="contractText" spellcheck="false"></textarea>
+
+          <div class="actions">
+            <button id="loadSample" class="secondary">载入示例</button>
+            <button id="reviewBtn">开始审查</button>
+          </div>
+          <p class="hint">提示：无 API Key 时会自动使用规则引擎兜底。</p>
+        </div>
+
+        <div class="result-card">
+          <div class="result-header">
+            <h2>审查结果</h2>
+            <button id="copyReport" class="secondary small">复制报告</button>
+          </div>
+          <div id="status" class="status">等待输入合同文本。</div>
+          <div id="summary" class="summary"></div>
+          <div id="risks" class="risks"></div>
+          <pre id="report" class="report"></pre>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
